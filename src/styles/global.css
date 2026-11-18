@@ -313,6 +313,38 @@ html:not(.js) .flyers-nav { display: none; }
   .flyers-nav { padding-top: 0.5rem; }
 }
 
+/* Phones: each flyer fills the screen below the header, edge to edge, with the controls floating on it */
+@media (max-width: 760px) {
+  .hero { padding-bottom: 0; }
+  .flyers { position: relative; }
+  .flyers-track { --card: 100vw; gap: 0; padding: 0; min-height: 0; }
+  .flyer { border-radius: 0; box-shadow: none; }
+  .flyer-art { flex-basis: 40%; }
+  .flyer-text { padding: 1.5rem var(--gutter) calc(5rem + env(safe-area-inset-bottom)); }
+  .flyer-service { font-size: 1rem; }
+  .flyer-head { font-size: clamp(2.4rem, 11vw, 3.75rem); }
+  .flyer-summary { font-size: 1.0625rem; margin-top: 0.875rem; }
+  .flyer-points { margin-top: 1rem; }
+  .flyer-actions .btn { padding-block: 0.9rem; font-size: 1rem; }
+  .flyers-nav { position: absolute; left: 50%; bottom: calc(0.75rem + env(safe-area-inset-bottom)); z-index: 3; translate: -50% 0; width: max-content; max-width: calc(100vw - 1.5rem); padding: 0.2rem 0.3rem; border-radius: 99px; background: rgba(36, 19, 56, 0.86); -webkit-backdrop-filter: blur(8px); backdrop-filter: blur(8px); }
+  .flyers-tab { padding: 0.6rem 0.55rem 0.75rem; }
+  .flyers-btn { width: 2.5rem; height: 2.5rem; border-color: transparent; }
+}
+@media (max-width: 760px) and (max-height: 860px) {
+  .flyer-points li:nth-child(n + 3) { display: none; }
+}
+@media (max-width: 760px) and (max-height: 700px) {
+  .flyer-art { flex-basis: 38%; }
+  .flyer-head { font-size: clamp(2rem, 9.5vw, 3rem); }
+  .flyer-summary { font-size: 1rem; }
+}
+@media (max-width: 760px) and (max-height: 620px) {
+  .flyer-art { flex-basis: 30%; }
+  .flyer-text { padding-top: 1rem; }
+  .flyer-head { font-size: clamp(1.75rem, 8.5vw, 2.5rem); }
+  .flyer-summary { font-size: 0.9375rem; }
+}
+
 /* Statement */
 .statement { padding-block: clamp(5rem, 13vw, 12rem); background: var(--paper); }
 .statement p { font-family: var(--display); font-size: clamp(2rem, 5.2vw, 5.25rem); line-height: 1.08; letter-spacing: -0.026em; max-width: 21ch; }
