@@ -3,19 +3,21 @@ import { Image } from 'astro:assets';
 import Base from '../layouts/Base.astro';
 import Cta from '../components/Cta.astro';
 import { services } from '../data/site';
-import cutDyvsi from '../assets/cut/dyvsi.png';
-import cutGraceland from '../assets/cut/graceland.png';
-import dataAppcom from '../assets/work/data-appcom.jpg';
+import MerchArt from '../components/MerchArt.astro';
+import VideoArt from '../components/VideoArt.astro';
+import { quoteLink } from '../data/site';
 import cutStarlys from '../assets/cut/starlys.png';
+import dataAppcom from '../assets/work/data-appcom.jpg';
 
-const pictures = {
-  branding: { src: cutDyvsi, tone: 'lime', cut: true },
-  packaging: { src: cutGraceland, tone: 'plum', cut: true },
+// Souvenirs and video are illustrated until there are photos of that work
+const pictures: Record<string, { tone: string; src?: ImageMetadata; cut?: boolean; art?: 'merch' | 'video' }> = {
+  labeling: { src: cutStarlys, tone: 'lime', cut: true },
   printing: { src: dataAppcom, tone: 'ink', cut: false },
-  digital: { src: cutStarlys, tone: 'yellow', cut: true },
+  souvenirs: { tone: 'cream', art: 'merch' },
+  video: { tone: 'plum', art: 'video' },
 };
 ---
-<Base title="Services" description="Corporate branding, packaging and graphic design, general printing, and digital and video work from Vision Effects in Accra.">
+<Base title="Services" description="Product labeling, general printing, souvenirs and T-shirts, and video production from Vision Effects in Accra.">
   <section class="page-intro">
     <div class="wrap">
       <h1 data-lines>
@@ -23,7 +25,7 @@ const pictures = {
         <span class="line"><span><em>everything</em> your</span></span>
         <span class="line"><span>brand touches.</span></span>
       </h1>
-      <p class="lede" data-intro>Everything your brand needs to look consistent, on the shelf, on paper and on screen.</p>
+      <p class="lede" data-intro>Everything your brand needs to look consistent: on the shelf, on paper, on a T-shirt and on screen.</p>
     </div>
   </section>
   {services.map((s, i) => (
@@ -34,9 +36,12 @@ const pictures = {
           <h2 data-words>{s.title}</h2>
           <p class="service-feature-detail" data-rise>{s.detail}</p>
           <ul data-rise>{s.items.map((item) => <li>{item}</li>)}</ul>
+          <p class="service-feature-cta" data-rise><a class="btn btn--ink" href={quoteLink(s.title)}>Get a quote on WhatsApp</a></p>
         </div>
-        <div class={`service-feature-art tone-${pictures[s.id].tone} ${pictures[s.id].cut ? '' : 'is-photo'}`} data-lean data-rise>
-          <Image data-lean-target src={pictures[s.id].src} alt="" widths={[500, 900, 1300]} sizes="(max-width: 860px) 100vw, 50vw" format="webp" loading="lazy" />
+        <div class={`service-feature-art tone-${pictures[s.id].tone} ${pictures[s.id].src && !pictures[s.id].cut ? 'is-photo' : ''}`} data-lean data-rise>
+          {pictures[s.id].src && <Image data-lean-target src={pictures[s.id].src!} alt="" widths={[500, 900, 1300]} sizes="(max-width: 860px) 100vw, 50vw" format="webp" loading="lazy" />}
+          {pictures[s.id].art === 'merch' && <MerchArt lean />}
+          {pictures[s.id].art === 'video' && <VideoArt lean />}
         </div>
       </div>
     </section>

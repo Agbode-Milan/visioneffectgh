@@ -50,7 +50,6 @@ media.add('(prefers-reduced-motion: no-preference)', () => {
     gsap.fromTo(lines, { y: 0, yPercent: 110 }, { yPercent: 0, duration: 1.15, ease: 'expo.out', stagger: 0.09, delay: 0.1 });
   }
   gsap.to('[data-intro]', { opacity: 1, y: 0, duration: 0.9, ease: 'power3.out', stagger: 0.08, delay: 0.5 });
-  gsap.to('[data-float]', { opacity: 1, scale: 1, duration: 1.3, ease: 'expo.out', stagger: 0.09, delay: 0.25 });
 
   // Headings reveal word by word as they arrive
   gsap.utils.toArray<HTMLElement>('[data-words]').forEach((el) => {
@@ -198,176 +197,8 @@ media.add('(max-width: 900px) and (prefers-reduced-motion: no-preference)', () =
   };
 });
 
-// Upright screens: the hero products turn on a ring. It moves by itself, and a finger can spin it
-media.add('(max-aspect-ratio: 1/1) and (prefers-reduced-motion: no-preference)', () => {
-  const box = document.querySelector<HTMLElement>('.hero-products');
-  const row = box?.querySelector<HTMLElement>('.hero-row');
-  if (!box || !row) return;
-  const floats = gsap.utils.toArray<HTMLElement>('.float', row);
-  const parts = floats.map((f) => f.querySelector<HTMLElement>('[data-depth]')!);
-  const disc = row.querySelector<HTMLElement>('.hero-disc')!;
-  const label = row.querySelector<HTMLElement>('.hero-ring-name')!;
-  const count = floats.length;
-  const wrapOffset = gsap.utils.wrap(-count / 2, count / 2);
-  box.classList.add('is-ring');
-
-  const state = { pos: Math.max(0, floats.findIndex((f) => 'start' in f.dataset)) };
-  let width = row.clientWidth;
-  let front = -1;
-
-  const render = () => {
-    const nearest = gsap.utils.wrap(0, count, Math.round(state.pos));
-    floats.forEach((float, i) => {
-      const angle = (wrapOffset(i - state.pos) * Math.PI * 2) / count;
-      const facing = (Math.cos(angle) + 1) / 2;
-      gsap.set(parts[i], {
-        x: Math.sin(angle) * width * 0.43,
-        scale: 0.34 + 0.66 * facing ** 1.6,
-        rotation: Math.sin(angle) * 13,
-        opacity: gsap.utils.clamp(0, 1, facing * 2.4 - 0.25),
-      });
-      float.style.zIndex = String(Math.round(facing * 30));
-    });
-    if (nearest !== front) {
-      front = nearest;
-      label.textContent = floats[front].dataset.name ?? '';
-      gsap.to(disc, { backgroundColor: floats[front].dataset.disc, duration: 0.5, ease: 'power2.out', overwrite: 'auto' });
-      gsap.fromTo(disc, { scale: 0.9 }, { scale: 1, duration: 0.9, ease: 'expo.out', overwrite: false });
-    }
-  };
-  render();
-
-  let turning: gsap.core.Tween | null = null;
-  const go = (to: number) => {
-    turning?.kill();
-    turning = gsap.to(state, { pos: to, duration: 1.05, ease: 'expo.inOut', onUpdate: render });
-  };
-
-  // Moves on by itself while it can be seen and no one is touching it
-  let held = false;
-  let visible = true;
-  const tick = () => {
-    if (!held && visible && !document.hidden) go(Math.round(state.pos) + 1);
-    timer.restart(true);
-  };
-  const timer = gsap.delayedCall(2.8, tick);
-  const seen = ScrollTrigger.create({
-    trigger: box,
-    start: 'top bottom',
-    end: 'bottom top',
-    onToggle: (self) => {
-      visible = self.isActive;
-    },
-  });
-
-  let startX = 0;
-  let startPos = 0;
-  let lastX = 0;
-  let lastT = 0;
-  let speed = 0;
-  let moved = 0;
-  const down = (event: PointerEvent) => {
-    held = true;
-    moved = 0;
-    speed = 0;
-    startX = lastX = event.clientX;
-    lastT = event.timeStamp;
-    startPos = state.pos;
-    turning?.kill();
-    box.setPointerCapture?.(event.pointerId);
-  };
-  const move = (event: PointerEvent) => {
-    if (!held) return;
-    const dt = Math.max(1, event.timeStamp - lastT);
-    speed = (event.clientX - lastX) / dt;
-    lastX = event.clientX;
-    lastT = event.timeStamp;
-    moved = Math.max(moved, Math.abs(event.clientX - startX));
-    state.pos = startPos - (event.clientX - startX) / (width * 0.5);
-    render();
-  };
-  const release = (tap: boolean) => {
-    if (!held) return;
-    held = false;
-    timer.restart(true);
-    if (tap && moved < 8) go(Math.round(state.pos) + 1);
-    else go(Math.round(state.pos - gsap.utils.clamp(-1, 1, speed * 0.6)));
-  };
-  const up = () => release(true);
-  const cancel = () => release(false);
-  const resize = () => {
-    width = row.clientWidth;
-    render();
-  };
-  box.addEventListener('pointerdown', down);
-  box.addEventListener('pointermove', move);
-  box.addEventListener('pointerup', up);
-  box.addEventListener('pointercancel', cancel);
-  window.addEventListener('resize', resize);
-
-  return () => {
-    timer.kill();
-    turning?.kill();
-    seen.kill();
-    box.removeEventListener('pointerdown', down);
-    box.removeEventListener('pointermove', move);
-    box.removeEventListener('pointerup', up);
-    box.removeEventListener('pointercancel', cancel);
-    window.removeEventListener('resize', resize);
-    box.classList.remove('is-ring');
-    gsap.set(parts, { clearProps: 'all' });
-    floats.forEach((f) => (f.style.zIndex = ''));
-    gsap.set(disc, { clearProps: 'all' });
-  };
-});
-
 // Mouse-driven touches, only where there is a mouse
 if (fine && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
-  // Hero products move, turn and lift with the cursor, the nearest one most of all
-  const hero = document.querySelector<HTMLElement>('[data-hero]');
-  if (hero) {
-    const upright = matchMedia('(max-aspect-ratio: 1/1)');
-    const settle = { duration: 0.9, ease: 'power3.out' };
-    const items = gsap.utils.toArray<HTMLElement>('[data-depth]').map((el) => ({
-      el,
-      depth: parseFloat(el.dataset.depth ?? '0'),
-      x: gsap.quickTo(el, 'x', settle),
-      y: gsap.quickTo(el, 'y', settle),
-      turnY: gsap.quickTo(el, 'rotationY', settle),
-      turnX: gsap.quickTo(el, 'rotationX', settle),
-      lift: gsap.quickTo(el, 'scale', settle),
-    }));
-    if (!upright.matches) gsap.set(items.map((i) => i.el), { transformPerspective: 900 });
-    hero.addEventListener('pointermove', (event) => {
-      if (upright.matches) return;
-      const box = hero.getBoundingClientRect();
-      const dx = (event.clientX - box.left) / box.width - 0.5;
-      const dy = (event.clientY - box.top) / box.height - 0.5;
-      items.forEach((item) => {
-        const rect = item.el.getBoundingClientRect();
-        if (!rect.width) return;
-        const toX = event.clientX - (rect.left + rect.width / 2);
-        const toY = event.clientY - (rect.top + rect.height / 2);
-        const near = Math.max(0, 1 - Math.hypot(toX, toY) / (box.width * 0.24));
-        item.x(dx * item.depth * 1.6 + toX * near * 0.12);
-        item.y(dy * item.depth * 1.1 + toY * near * 0.12);
-        item.turnY(dx * 26);
-        item.turnX(-dy * 20);
-        item.lift(1 + near * 0.1);
-      });
-    });
-    hero.addEventListener('pointerleave', () => {
-      if (upright.matches) return;
-      items.forEach((item) => {
-        item.x(0);
-        item.y(0);
-        item.turnY(0);
-        item.turnX(0);
-        item.lift(1);
-      });
-    });
-  }
-
   // Products lean towards the cursor inside their tiles
   document.querySelectorAll<HTMLElement>('[data-lean]').forEach((tile) => {
     const product = tile.querySelector<HTMLElement>('[data-lean-target]');
@@ -431,6 +262,7 @@ if (fine && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
     const pictures = [...peek.querySelectorAll<HTMLElement>('[data-peek]')];
     document.querySelectorAll<HTMLElement>('[data-peek-row]').forEach((row) => {
       row.addEventListener('pointerenter', () => {
+        if (!pictures.some((p) => p.dataset.peek === row.dataset.peekRow)) return;
         peek.classList.add('on');
         pictures.forEach((p) => p.classList.toggle('on', p.dataset.peek === row.dataset.peekRow));
       });

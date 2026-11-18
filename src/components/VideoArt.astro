@@ -1,0 +1,22 @@
+---
+// A stylised camera screen, used until there is real video work to show
+interface Props {
+  lean?: boolean;
+}
+const { lean = false } = Astro.props;
+---
+<div class="vid" aria-hidden="true" data-lean-target={lean ? '' : undefined}>
+  <div class="vid-screen">
+    <span class="vid-shape vid-shape--a"></span>
+    <span class="vid-shape vid-shape--b"></span>
+    <span class="vid-shape vid-shape--c"></span>
+    <span class="vid-corner vid-corner--tl"></span>
+    <span class="vid-corner vid-corner--tr"></span>
+    <span class="vid-corner vid-corner--bl"></span>
+    <span class="vid-corner vid-corner--br"></span>
+    <span class="vid-rec"><i></i>REC</span>
+    <span class="vid-time">00:00:24:12</span>
+    <span class="vid-play"><svg viewBox="0 0 24 24" focusable="false"><path d="M8 5.5v13l10.5-6.5Z" /></svg></span>
+    <span class="vid-bar"><i></i></span>
+  </div>
+</div>

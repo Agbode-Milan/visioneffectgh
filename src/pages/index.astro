@@ -4,16 +4,16 @@ import Base from '../layouts/Base.astro';
 import Viewer from '../components/Viewer.astro';
 import Cta from '../components/Cta.astro';
 import { projects, logos } from '../data/work';
-import { services } from '../data/site';
+import { services, site, quoteLink } from '../data/site';
+import MerchArt from '../components/MerchArt.astro';
+import VideoArt from '../components/VideoArt.astro';
+import dataAppcom from '../assets/work/data-appcom.jpg';
 import { galleryAttrs } from '../data/gallery';
 import portrait from '../assets/michael-portrait.jpg';
-import cutGraceland from '../assets/cut/graceland.png';
-import cutWinnies from '../assets/cut/winnies.png';
 import cutWinniesUp from '../assets/cut/winnies-upright.png';
 import cutChips from '../assets/cut/graceland-chips.png';
 import cutGari from '../assets/cut/graceland-gari.png';
 import dyvsiLabel from '../assets/cut/dyvsi-label.jpg';
-import cutOdo from '../assets/cut/odo.png';
 import cutDyvsi from '../assets/cut/dyvsi.png';
 import cutStarlys from '../assets/cut/starlys.png';
 import optFinance from '../assets/work/opt-finance.jpg';
@@ -24,45 +24,65 @@ const feature = async (name: string) => {
   return { project, gallery: await galleryAttrs(project.image, `${project.client}: ${project.what}`) };
 };
 const [starlys, grace, winnies, odo, dyvsi] = await Promise.all(["Starly's", 'Graceland', "Winnie's", 'Odo', 'Dyvsi'].map(feature));
-// The hero line-up. On wide screens the first four stand in a row; on upright screens all five turn on a ring.
-const heroItems = [
-  { img: cutWinniesUp, name: "Winnie's", disc: '#f0c02f', size: 0.96, tilt: -3, depth: 45, speed: -0.2, w: [240, 480] },
-  { img: cutOdo, name: 'Odo', disc: '#3b2263', size: 1, tilt: 2, depth: 70, speed: -0.42, w: [200, 400] },
-  { img: cutStarlys, name: "Starly's", disc: '#a8c83a', size: 0.84, tilt: -2, depth: 40, speed: -0.3, w: [480, 900] },
-  { img: cutGraceland, name: 'Graceland', disc: '#f8f4ea', size: 0.86, tilt: 3, depth: 95, speed: -0.14, w: [560, 1000], start: true },
-  { img: cutDyvsi, name: 'Dyvsi', disc: '#a8c83a', size: 0.86, tilt: 0, depth: 50, speed: -0.25, w: [400, 700], ringOnly: true },
-];
-const peeks = { branding: cutDyvsi, packaging: cutGraceland, printing: optFinance, digital: cutStarlys };
+// Pictures beside the service list on desktop. Souvenirs and video have none until there are photos
+const peeks: Record<string, ImageMetadata> = { labeling: cutStarlys, printing: optFinance };
 ---
-<Base description="Vision Effects is a branding and print studio in Accra, Ghana. We design logos, packaging and stationery, and produce quality print.">
-  <section class="hero" data-hero>
-    <div class="wrap hero-copy">
-      <div class="hero-products" aria-hidden="true">
-        <div class="hero-row">
-          <div class="hero-disc"></div>
-          {heroItems.map((item) => (
-            <div class:list={['float', { 'float--ring': item.ringOnly }]} data-speed={item.speed} data-name={item.name} data-disc={item.disc} data-start={item.start ? '' : undefined} style={`--ar: ${(item.img.width / item.img.height).toFixed(3)}; --size: ${item.size}; --tilt: ${item.tilt}deg;`}>
-              <div data-depth={item.depth}><div data-float><Image src={item.img} alt="" widths={item.w} sizes="(max-aspect-ratio: 1/1) 70vw, 30vw" format="webp" loading={item.ringOnly ? 'lazy' : 'eager'} fetchpriority={item.start ? 'high' : undefined} /></div></div>
+<Base description="Vision Effects in Accra, Ghana designs and prints product labels, handles general printing, produces souvenirs and T-shirts, and makes videos.">
+  <section class="hero" aria-labelledby="hero-title">
+    <h1 id="hero-title" class="sr-only">Vision Effects: product labeling, general printing, souvenirs and T-shirts, and video production in Accra, Ghana</h1>
+    <div class="flyers" data-flyers aria-roledescription="carousel" aria-label="Our services">
+      <ul class="flyers-track">
+        {services.map((s, i) => (
+          <li class={`flyer flyer--${s.id} ${i === 0 ? 'is-active' : ''}`} role="group" aria-roledescription="slide" aria-label={`${i + 1} of ${services.length}: ${s.title}`}>
+            <div class="flyer-text">
+              <p class="flyer-top"><span>Vision Effects</span><span>0{i + 1} / 0{services.length}</span></p>
+              <p class="flyer-service">{s.title}</p>
+              <h2 class="flyer-head">{s.flyer.lead} <em>{s.flyer.accent}</em></h2>
+              <p class="flyer-summary">{s.summary}</p>
+              <ul class="flyer-points">{s.items.map((item) => <li>{item}</li>)}</ul>
+              <div class="flyer-actions">
+                <a class={`btn ${s.id === 'video' ? 'btn--yellow' : 'btn--ink'}`} href={quoteLink(s.title)}>Get a quote</a>
+                <a class="btn btn--ghost" href={`/services/#${s.id}`}>Learn more</a>
+              </div>
+              <p class="flyer-foot"><span>Call or WhatsApp</span><a href={site.phoneHref}>{site.phone}</a></p>
             </div>
+            <div class="flyer-art" aria-hidden="true">
+              {s.id === 'labeling' && (
+                <>
+                  <span class="art-disc"></span>
+                  <Image class="art-starlys" src={cutStarlys} alt="" widths={[500, 900]} sizes="(max-width: 760px) 70vw, 30vw" format="webp" loading="eager" fetchpriority="high" />
+                  <Image class="art-dyvsi" src={cutDyvsi} alt="" widths={[300, 600]} sizes="(max-width: 760px) 34vw, 16vw" format="webp" loading="eager" />
+                  <Image class="art-winnies" src={cutWinniesUp} alt="" widths={[160, 320]} sizes="(max-width: 760px) 14vw, 7vw" format="webp" loading="eager" />
+                </>
+              )}
+              {s.id === 'printing' && (
+                <>
+                  <Image class="art-print art-print--a" src={optFinance} alt="" widths={[500, 900]} sizes="(max-width: 760px) 60vw, 28vw" format="webp" loading="lazy" />
+                  <Image class="art-print art-print--b" src={dataAppcom} alt="" widths={[500, 900]} sizes="(max-width: 760px) 56vw, 26vw" format="webp" loading="lazy" />
+                </>
+              )}
+              {s.id === 'souvenirs' && <MerchArt />}
+              {s.id === 'video' && <VideoArt />}
+            </div>
+          </li>
+        ))}
+      </ul>
+      <div class="flyers-nav">
+        <button class="flyers-btn" type="button" data-prev aria-label="Previous service"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7" /></svg></button>
+        <div class="flyers-tabs">
+          {services.map((s) => (
+            <button class="flyers-tab" type="button" data-tab aria-label={`Show ${s.title}`}><span class="tab-full">{s.title}</span><span class="tab-short">{s.short}</span><span class="tab-bar"></span></button>
           ))}
-          <p class="hero-ring-name"></p>
         </div>
-      </div>
-      <p class="hero-kicker" data-intro>Branding, packaging and print. Accra.</p>
-      <h1 data-lines>
-        <span class="line"><span>Brands people</span></span>
-        <span class="line"><span><em>reach for.</em></span></span>
-      </h1>
-      <div class="hero-foot">
-        <p data-intro>From the first sketch to the final print, handled by one team.</p>
-        <a class="btn btn--yellow magnetic" href="#work" data-intro>See the work</a>
+        <button class="flyers-btn" type="button" data-next aria-label="Next service"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7" /></svg></button>
+        <button class="flyers-btn flyers-toggle" type="button" data-toggle aria-label="Pause slideshow"><svg class="icon-pause" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6v12M15 6v12" /></svg><svg class="icon-play" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.5v13l10.5-6.5Z" /></svg></button>
       </div>
     </div>
   </section>
 
   <section class="statement">
     <div class="wrap">
-      <p data-fill>A logo is a promise. Packaging is the proof. Print is what people keep. We design all three, so your brand says one thing, everywhere it appears.</p>
+      <p data-fill>A label sells the product. Print is what people keep. A T-shirt carries your name further, and video brings it to life. One team handles all four, so your brand says one thing everywhere.</p>
     </div>
   </section>
 
@@ -178,4 +198,7 @@ const peeks = { branding: cutDyvsi, packaging: cutGraceland, printing: optFinanc
 
   <Cta />
   <Viewer />
+  <script>
+    import '../scripts/flyers.ts';
+  </script>
 </Base>

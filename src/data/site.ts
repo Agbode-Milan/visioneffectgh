@@ -1,6 +1,6 @@
 export const site = {
   name: 'Vision Effects',
-  tagline: 'Branding and print studio in Accra, Ghana',
+  tagline: 'Labels, printing, souvenirs and video in Accra, Ghana',
   phone: '+233 244 052 755',
   phoneHref: 'tel:+233244052755',
   email: 'info@visioneffectsgh.com',
@@ -15,37 +15,51 @@ export const nav = [
   { href: '/about/', label: 'About' },
 ];
 
+// The four services, as agreed with the client in November 2026. The wording is a draft for the client to approve.
+// `flyer` is the headline on the home page flyer; `short` is the name on small screens.
 export const services = [
   {
-    id: 'branding',
-    title: 'Corporate branding',
-    summary: 'Logos and identity systems that keep a business consistent wherever it appears.',
+    id: 'labeling',
+    title: 'Product labeling',
+    short: 'Labels',
+    summary: 'Labels and packaging designed for your product and printed ready for the shelf.',
     detail:
-      'Your brand is more than a logo. We build a clear, consistent identity your customers recognise and your team can use with confidence.',
-    items: ['Logo design', 'Brand guidelines', 'Identity systems', 'Custom packaging direction'],
-  },
-  {
-    id: 'packaging',
-    title: 'Packaging and graphic design',
-    summary: 'Labels, pouches and bottles that help a product earn its place on the shelf.',
-    detail:
-      'From a single label to a full product range, we design packaging and graphics that are clear, appealing and ready for production.',
-    items: ['Product labels', 'Pouches and bottles', 'Product design', 'Social media visuals'],
+      'A good label tells people what your product is and why they should pick it up. We design labels and packaging that are clear and appealing, prepare them properly for print, and can create the logo and brand behind them too.',
+    items: ['Label design', 'Packaging design', 'Logo and brand identity', 'Label printing'],
+    flyer: { lead: 'Labels that', accent: 'sell.' },
   },
   {
     id: 'printing',
     title: 'General printing',
-    summary: 'Business cards, brochures, posters and signage produced to a high standard.',
+    short: 'Printing',
+    summary: 'Business cards, flyers, brochures, posters and banners, printed to a high standard.',
     detail:
       'Printed materials are often the first thing people hold from your business. We use quality materials and careful finishing so they make the right impression.',
-    items: ['Business cards', 'Brochures and flyers', 'Posters', 'Signage'],
+    items: ['Business cards', 'Flyers and brochures', 'Posters and banners', 'Stickers and signage'],
+    flyer: { lead: 'Print people', accent: 'keep.' },
   },
   {
-    id: 'digital',
-    title: 'Digital and video',
-    summary: 'Campaign graphics and edited video that carry your brand online.',
+    id: 'souvenirs',
+    title: 'Souvenirs and T-shirts',
+    short: 'Souvenirs',
+    summary: 'Printed T-shirts, mugs and branded gifts for your business, team or event.',
     detail:
-      'We extend your brand to the channels your customers use, with graphics and video that match everything else you put out.',
-    items: ['Social media graphics', 'Display ads', 'Email newsletters', 'Video editing'],
+      "Merchandise puts your name in people's hands and keeps it there. We design and produce T-shirts, souvenirs and gifts for staff, customers and events, matched to the rest of your brand.",
+    items: ['Printed T-shirts', 'Mugs and souvenirs', 'Corporate gifts', 'Event merchandise'],
+    flyer: { lead: 'Merch people', accent: 'wear.' },
+  },
+  {
+    id: 'video',
+    title: 'Video production',
+    short: 'Video',
+    summary: 'Adverts, company videos and motion graphics that bring your brand to life on screen.',
+    detail:
+      'Video is often where customers first meet your brand. We produce adverts and promos, corporate videos and motion graphics, from the first idea to the final edit.',
+    items: ['Adverts and promos', 'Corporate videos', 'Motion graphics', 'Video editing'],
+    flyer: { lead: 'Video that', accent: 'moves.' },
   },
 ];
+
+// A WhatsApp link that starts the conversation about one service
+export const quoteLink = (title: string) =>
+  `${site.whatsapp}?text=${encodeURIComponent(`Hello Vision Effects, I'd like a quote for ${title.toLowerCase()}.`)}`;

@@ -1,0 +1,27 @@
+---
+// An illustrated T-shirt and mug, used until there are photos of real souvenirs
+import { Image } from 'astro:assets';
+import logo from '../assets/logo.png';
+
+interface Props {
+  lean?: boolean;
+}
+const { lean = false } = Astro.props;
+---
+<div class="merch" aria-hidden="true" data-lean-target={lean ? '' : undefined}>
+  <div class="merch-tee">
+    <svg viewBox="0 0 200 210" focusable="false">
+      <path class="merch-tee-body" d="M62 8 30 21 3 57l29 22 12-12v135h112V67l12 12 29-22-27-36L138 8c-6 14-21 22-38 22S68 22 62 8Z" />
+      <path class="merch-tee-shade" d="M44 67v135h30V60l-18-14Z" />
+      <path class="merch-tee-collar" d="M62 8c6 14 21 22 38 22s32-8 38-22" />
+    </svg>
+    <Image class="merch-logo" src={logo} alt="" width={240} format="webp" loading="lazy" />
+  </div>
+  <svg class="merch-mug" viewBox="0 0 130 120" focusable="false">
+    <path class="merch-mug-handle" d="M96 34h10c11 0 18 9 18 22s-7 22-18 22H96" />
+    <rect class="merch-mug-body" x="8" y="14" width="92" height="98" rx="12" />
+    <rect class="merch-mug-rim" x="8" y="14" width="92" height="12" rx="6" />
+    <text x="54" y="78" text-anchor="middle">VE</text>
+  </svg>
+  <span class="merch-sticker">Your logo here</span>
+</div>

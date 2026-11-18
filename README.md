@@ -1,6 +1,6 @@
 # Vision Effects website (version 3)
 
-The marketing site for Vision Effects, a branding and print studio in Accra. Built with [Astro](https://astro.build) as a fully static site.
+The marketing site for Vision Effects, a design, print and video studio in Accra. Built with [Astro](https://astro.build) as a fully static site.
 
 ## Run it locally
 
@@ -56,6 +56,13 @@ Animation lives in `src/scripts/motion.ts` and uses GSAP. It is switched off for
 | Images | `src/assets/` (imported and optimised at build time) |
 
 ## Confirm before going live
+
+Added November 2026, with the flyer carousel:
+
+- The four service descriptions, flyer headlines and points in `src/data/site.ts` are drafts. Check each, especially whether "Label printing" is offered.
+- The souvenirs and video flyers use illustrations until there are photos or clips of real work.
+- The home page statement now names all four services.
+
 
 - [ ] Vision Effects did every piece shown, and the captions are accurate
 - [ ] Delice and Deuce Hospitality can be shown as clients
