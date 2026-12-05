@@ -17,6 +17,7 @@ import dyvsiLabel from '../assets/cut/dyvsi-label.jpg';
 import cutDyvsi from '../assets/cut/dyvsi.png';
 import cutStarlys from '../assets/cut/starlys.png';
 import optFinance from '../assets/work/opt-finance.jpg';
+import logo from '../assets/logo.png';
 
 // Four panels, five projects, each laid out differently. The rest are on the Work page
 const feature = async (name: string) => {
@@ -25,6 +26,8 @@ const feature = async (name: string) => {
 };
 const [starlys, grace, winnies, odo, dyvsi] = await Promise.all(["Starly's", 'Graceland', "Winnie's", 'Odo', 'Dyvsi'].map(feature));
 // Pictures beside the service list on desktop. Souvenirs and video have none until there are photos
+// The round stamp on each flyer. Souvenirs already has its own sticker in the drawing
+const stamps: Record<string, string> = { labeling: 'Design + print', printing: 'Cards to banners', video: 'Shoot, edit, animate' };
 const peeks: Record<string, ImageMetadata> = { labeling: cutStarlys, printing: optFinance };
 ---
 <Base description="Vision Effects in Accra, Ghana designs and prints product labels, handles general printing, produces souvenirs and T-shirts, and makes videos.">
@@ -34,35 +37,44 @@ const peeks: Record<string, ImageMetadata> = { labeling: cutStarlys, printing: o
       <ul class="flyers-track">
         {services.map((s, i) => (
           <li class={`flyer flyer--${s.id} ${i === 0 ? 'is-active' : ''}`} role="group" aria-roledescription="slide" aria-label={`${i + 1} of ${services.length}: ${s.title}`}>
-            <div class="flyer-text">
-              <p class="flyer-top"><span>Vision Effects</span><span>0{i + 1} / 0{services.length}</span></p>
-              <p class="flyer-service">{s.title}</p>
-              <h2 class="flyer-head">{s.flyer.lead} <em>{s.flyer.accent}</em></h2>
-              <p class="flyer-summary">{s.summary}</p>
-              <ul class="flyer-points">{s.items.map((item) => <li>{item}</li>)}</ul>
-              <div class="flyer-actions">
-                <a class={`btn ${s.id === 'video' ? 'btn--yellow' : 'btn--ink'}`} href={quoteLink(s.title)}>Get a quote</a>
-                <a class="btn btn--ghost" href={`/services/#${s.id}`}>Learn more</a>
-              </div>
-              <p class="flyer-foot"><span>Call or WhatsApp</span><a href={site.phoneHref}>{site.phone}</a></p>
+            <div class="sheet">
+              <article class="paper">
+                <header class="paper-band">
+                  <Image class="paper-logo" src={logo} alt="Vision Effects" width={240} format="webp" loading={i === 0 ? 'eager' : 'lazy'} />
+                  <span>Accra, Ghana</span>
+                </header>
+                <h2 class="paper-head">{s.flyer.lead} <em>{s.flyer.accent}</em></h2>
+                <div class="paper-art" aria-hidden="true">
+                  {s.id === 'labeling' && (
+                    <>
+                      <Image class="art-starlys" src={cutStarlys} alt="" widths={[500, 900]} sizes="(max-width: 760px) 80vw, 30vw" format="webp" loading="eager" fetchpriority="high" />
+                      <Image class="art-dyvsi" src={cutDyvsi} alt="" widths={[240, 480]} sizes="(max-width: 760px) 26vw, 10vw" format="webp" loading="eager" />
+                      <Image class="art-winnies" src={cutWinniesUp} alt="" widths={[120, 240]} sizes="(max-width: 760px) 12vw, 5vw" format="webp" loading="eager" />
+                    </>
+                  )}
+                  {s.id === 'printing' && (
+                    <>
+                      <Image class="art-print art-print--a" src={optFinance} alt="" widths={[400, 800]} sizes="(max-width: 760px) 50vw, 18vw" format="webp" loading="lazy" />
+                      <Image class="art-print art-print--b" src={dataAppcom} alt="" widths={[400, 800]} sizes="(max-width: 760px) 50vw, 18vw" format="webp" loading="lazy" />
+                    </>
+                  )}
+                  {s.id === 'souvenirs' && <MerchArt />}
+                  {s.id === 'video' && <VideoArt />}
+                  {stamps[s.id] && <span class="paper-stamp">{stamps[s.id]}</span>}
+                </div>
+                <div class="paper-body">
+                  <p class="paper-summary"><strong>{s.title}.</strong> {s.summary}</p>
+                  <ul class="paper-list">{s.items.map((item) => <li><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3.5 8.5l3 3 6-7" /></svg>{item}</li>)}</ul>
+                </div>
+                <footer class="paper-foot">
+                  <span>Call or WhatsApp</span>
+                  <a href={site.phoneHref}>{site.phone}</a>
+                </footer>
+              </article>
             </div>
-            <div class="flyer-art" aria-hidden="true">
-              {s.id === 'labeling' && (
-                <>
-                  <span class="art-disc"></span>
-                  <Image class="art-starlys" src={cutStarlys} alt="" widths={[500, 900]} sizes="(max-width: 760px) 70vw, 30vw" format="webp" loading="eager" fetchpriority="high" />
-                  <Image class="art-dyvsi" src={cutDyvsi} alt="" widths={[300, 600]} sizes="(max-width: 760px) 34vw, 16vw" format="webp" loading="eager" />
-                  <Image class="art-winnies" src={cutWinniesUp} alt="" widths={[160, 320]} sizes="(max-width: 760px) 14vw, 7vw" format="webp" loading="eager" />
-                </>
-              )}
-              {s.id === 'printing' && (
-                <>
-                  <Image class="art-print art-print--a" src={optFinance} alt="" widths={[500, 900]} sizes="(max-width: 760px) 60vw, 28vw" format="webp" loading="lazy" />
-                  <Image class="art-print art-print--b" src={dataAppcom} alt="" widths={[500, 900]} sizes="(max-width: 760px) 56vw, 26vw" format="webp" loading="lazy" />
-                </>
-              )}
-              {s.id === 'souvenirs' && <MerchArt />}
-              {s.id === 'video' && <VideoArt />}
+            <div class="flyer-actions">
+              <a class="btn btn--yellow" href={quoteLink(s.title)}>Get a quote</a>
+              <a class="btn btn--ghost" href={`/services/#${s.id}`}>Learn more<span class="sr-only"> about {s.title.toLowerCase()}</span></a>
             </div>
           </li>
         ))}
