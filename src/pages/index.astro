@@ -4,10 +4,9 @@ import Base from '../layouts/Base.astro';
 import Viewer from '../components/Viewer.astro';
 import Cta from '../components/Cta.astro';
 import { projects, logos } from '../data/work';
-import { services, site, quoteLink } from '../data/site';
+import { services, quoteLink } from '../data/site';
 import MerchArt from '../components/MerchArt.astro';
 import VideoArt from '../components/VideoArt.astro';
-import dataAppcom from '../assets/work/data-appcom.jpg';
 import { galleryAttrs } from '../data/gallery';
 import portrait from '../assets/michael-portrait.jpg';
 import cutWinniesUp from '../assets/cut/winnies-upright.png';
@@ -26,68 +25,48 @@ const feature = async (name: string) => {
 };
 const [starlys, grace, winnies, odo, dyvsi] = await Promise.all(["Starly's", 'Graceland', "Winnie's", 'Odo', 'Dyvsi'].map(feature));
 // Pictures beside the service list on desktop. Souvenirs and video have none until there are photos
-// The round stamp on each flyer. Souvenirs already has its own sticker in the drawing
-const stamps: Record<string, string> = { labeling: 'Design + print', printing: 'Cards to banners', video: 'Shoot, edit, animate' };
+// The word that changes at the end of the headline, one for each service
+const words = [
+  { id: 'label', text: 'label.' },
+  { id: 'poster', text: 'poster.' },
+  { id: 'shirt', text: 'shirt.' },
+  { id: 'screen', text: 'screen.' },
+];
 const peeks: Record<string, ImageMetadata> = { labeling: cutStarlys, printing: optFinance };
 ---
 <Base description="Vision Effects in Accra, Ghana designs and prints product labels, handles general printing, produces souvenirs and T-shirts, and makes videos.">
-  <section class="hero" aria-labelledby="hero-title">
-    <h1 id="hero-title" class="sr-only">Vision Effects: product labeling, general printing, souvenirs and T-shirts, and video production in Accra, Ghana</h1>
-    <div class="flyers" data-flyers aria-roledescription="carousel" aria-label="Our services">
-      <ul class="flyers-track">
-        {services.map((s, i) => (
-          <li class={`flyer flyer--${s.id} ${i === 0 ? 'is-active' : ''}`} role="group" aria-roledescription="slide" aria-label={`${i + 1} of ${services.length}: ${s.title}`}>
-            <div class="sheet">
-              <article class="paper">
-                <header class="paper-band">
-                  <Image class="paper-logo" src={logo} alt="Vision Effects" width={240} format="webp" loading={i === 0 ? 'eager' : 'lazy'} />
-                  <span>Accra, Ghana</span>
-                </header>
-                <h2 class="paper-head">{s.flyer.lead} <em>{s.flyer.accent}</em></h2>
-                <div class="paper-art" aria-hidden="true">
-                  {s.id === 'labeling' && (
-                    <>
-                      <Image class="art-starlys" src={cutStarlys} alt="" widths={[500, 900]} sizes="(max-width: 760px) 80vw, 30vw" format="webp" loading="eager" fetchpriority="high" />
-                      <Image class="art-dyvsi" src={cutDyvsi} alt="" widths={[240, 480]} sizes="(max-width: 760px) 26vw, 10vw" format="webp" loading="eager" />
-                      <Image class="art-winnies" src={cutWinniesUp} alt="" widths={[120, 240]} sizes="(max-width: 760px) 12vw, 5vw" format="webp" loading="eager" />
-                    </>
-                  )}
-                  {s.id === 'printing' && (
-                    <>
-                      <Image class="art-print art-print--a" src={optFinance} alt="" widths={[400, 800]} sizes="(max-width: 760px) 50vw, 18vw" format="webp" loading="lazy" />
-                      <Image class="art-print art-print--b" src={dataAppcom} alt="" widths={[400, 800]} sizes="(max-width: 760px) 50vw, 18vw" format="webp" loading="lazy" />
-                    </>
-                  )}
-                  {s.id === 'souvenirs' && <MerchArt />}
-                  {s.id === 'video' && <VideoArt />}
-                  {stamps[s.id] && <span class="paper-stamp">{stamps[s.id]}</span>}
-                </div>
-                <div class="paper-body">
-                  <p class="paper-summary"><strong>{s.title}.</strong> {s.summary}</p>
-                  <ul class="paper-list">{s.items.map((item) => <li><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3.5 8.5l3 3 6-7" /></svg>{item}</li>)}</ul>
-                </div>
-                <footer class="paper-foot">
-                  <span>Call or WhatsApp</span>
-                  <a href={site.phoneHref}>{site.phone}</a>
-                </footer>
-              </article>
-            </div>
-            <div class="flyer-actions">
-              <a class="btn btn--yellow" href={quoteLink(s.title)}>Get a quote</a>
-              <a class="btn btn--ghost" href={`/services/#${s.id}`}>Learn more<span class="sr-only"> about {s.title.toLowerCase()}</span></a>
-            </div>
-          </li>
-        ))}
-      </ul>
-      <div class="flyers-nav">
-        <button class="flyers-btn" type="button" data-prev aria-label="Previous service"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7" /></svg></button>
-        <div class="flyers-tabs">
-          {services.map((s) => (
-            <button class="flyers-tab" type="button" data-tab aria-label={`Show ${s.title}`}><span class="tab-full">{s.title}</span><span class="tab-short">{s.short}</span><span class="tab-bar"></span></button>
-          ))}
+  <section class="hero" data-hero aria-labelledby="hero-title">
+    <div class="hero-grid wrap">
+      <div class="hero-copy">
+        <h1 id="hero-title" class="hero-title">
+          <span class="sr-only">Your brand on every label, poster, shirt and screen</span>
+          <span class="hero-line" aria-hidden="true">Your brand</span>
+          <span class="hero-line" aria-hidden="true">on every</span>
+          <span class="hero-line hero-swap" aria-hidden="true">{words.map((w, i) => <span class={`swap-word ${i === 0 ? 'is-on' : ''}`} data-word={w.id}>{w.text}</span>)}</span>
+        </h1>
+        <p class="hero-lede">Vision Effects designs and prints product labels, everyday print, T-shirts and souvenirs, and makes videos for businesses in Accra.</p>
+        <div class="hero-actions">
+          <a class="btn btn--yellow" href={quoteLink('a project')}>Get a quote</a>
+          <a class="btn btn--ghost" href="#work">See our work</a>
+          <button class="hero-pause" type="button" data-hero-pause aria-label="Pause the animation" aria-pressed="false"><svg class="icon-pause" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6v12M15 6v12" /></svg><svg class="icon-play" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.5v13l10.5-6.5Z" /></svg></button>
         </div>
-        <button class="flyers-btn" type="button" data-next aria-label="Next service"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7" /></svg></button>
-        <button class="flyers-btn flyers-toggle" type="button" data-toggle aria-label="Pause slideshow"><svg class="icon-pause" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6v12M15 6v12" /></svg><svg class="icon-play" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.5v13l10.5-6.5Z" /></svg></button>
+      </div>
+      <div class="hero-stage" aria-hidden="true">
+        <div class="stage-depth" data-depth="0.2"><span class="stage-sun"></span><span class="stage-ring"></span></div>
+        <div class="stage-depth" data-depth="0.5">
+          <svg class="stage-badge" viewBox="0 0 200 200" focusable="false">
+            <defs><path id="badge-path" d="M100 100m-78 0a78 78 0 1 1 156 0a78 78 0 1 1-156 0" /></defs>
+            <text><textPath href="#badge-path">Labels · Print · T-shirts · Video · Accra ·</textPath></text>
+          </svg>
+        </div>
+        <div class="stage-item item-poster" data-depth="0.7" data-for="poster"><div class="bob"><Image src={optFinance} alt="" widths={[300, 600]} sizes="(max-width: 900px) 30vw, 14vw" format="webp" loading="eager" /></div></div>
+        <div class="stage-item item-tee" data-depth="0.9" data-for="shirt"><div class="bob"><MerchArt /></div></div>
+        <div class="stage-item item-screen" data-depth="1.1" data-for="screen"><div class="bob"><VideoArt /></div></div>
+        <div class="stage-item item-dyvsi" data-depth="0.8" data-for="label"><div class="bob"><Image src={cutDyvsi} alt="" widths={[240, 480]} sizes="(max-width: 900px) 18vw, 9vw" format="webp" loading="eager" /></div></div>
+        <div class="stage-item item-starlys" data-depth="1.3" data-for="label"><div class="bob"><Image src={cutStarlys} alt="" widths={[400, 800]} sizes="(max-width: 900px) 40vw, 20vw" format="webp" loading="eager" fetchpriority="high" /></div></div>
+        <div class="stage-item item-chips" data-depth="1.6" data-for="label"><div class="bob"><Image src={cutChips} alt="" widths={[300, 600]} sizes="(max-width: 900px) 26vw, 13vw" format="webp" loading="eager" /></div></div>
+        <div class="stage-item item-winnies" data-depth="1.9" data-for="label"><div class="bob"><Image src={cutWinniesUp} alt="" widths={[120, 240]} sizes="(max-width: 900px) 10vw, 5vw" format="webp" loading="eager" /></div></div>
+        <span class="stage-spark spark-a"></span><span class="stage-spark spark-b"></span><span class="stage-spark spark-c"></span>
       </div>
     </div>
   </section>
@@ -242,7 +221,7 @@ const peeks: Record<string, ImageMetadata> = { labeling: cutStarlys, printing: o
   <Cta />
   <Viewer />
   <script>
-    import '../scripts/flyers.ts';
+    import '../scripts/hero.ts';
     import '../scripts/cube.ts';
   </script>
 </Base>
