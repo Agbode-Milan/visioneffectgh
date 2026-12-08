@@ -92,9 +92,40 @@ const peeks: Record<string, ImageMetadata> = { labeling: cutStarlys, printing: o
     </div>
   </section>
 
-  <section class="statement">
-    <div class="wrap">
-      <p data-fill>A label sells the product. Print is what people keep. A T-shirt carries your name further, and video brings it to life. One team handles all four, so your brand says one thing everywhere.</p>
+  <section class="cube-sec" data-cube aria-label="What we do">
+    <div class="cube-stage">
+      <div class="cube-copy">
+        <p class="cube-line">A label sells the <em>product.</em></p>
+        <p class="cube-line">Print is what people <em>keep.</em></p>
+        <p class="cube-line">A T-shirt carries your name <em>further.</em></p>
+        <p class="cube-line">Video brings it to <em>life.</em></p>
+        <p class="cube-line cube-line--end">One team handles all four, so your brand says one thing everywhere.</p>
+      </div>
+      <div class="cube-scene" aria-hidden="true">
+        <div class="cube-float">
+          <div class="cube">
+            <div class="cube-face cube-face--labeling">
+              <span class="cube-word">Labels</span>
+              <Image class="cube-starlys" src={cutStarlys} alt="" widths={[400, 800]} sizes="(max-width: 900px) 60vw, 30vw" format="webp" loading="eager" />
+            </div>
+            <div class="cube-face cube-face--printing">
+              <span class="cube-word">Print</span>
+              <Image class="cube-print" src={optFinance} alt="" widths={[400, 800]} sizes="(max-width: 900px) 50vw, 24vw" format="webp" loading="eager" />
+            </div>
+            <div class="cube-face cube-face--souvenirs">
+              <span class="cube-word">Merch</span>
+              <MerchArt />
+            </div>
+            <div class="cube-face cube-face--video">
+              <span class="cube-word">Video</span>
+              <VideoArt />
+            </div>
+            <div class="cube-face cube-face--top"><Image src={logo} alt="" width={360} format="webp" loading="lazy" /></div>
+            <div class="cube-face cube-face--bottom"></div>
+          </div>
+        </div>
+        <span class="cube-shadow"></span>
+      </div>
     </div>
   </section>
 
@@ -212,5 +243,6 @@ const peeks: Record<string, ImageMetadata> = { labeling: cutStarlys, printing: o
   <Viewer />
   <script>
     import '../scripts/flyers.ts';
+    import '../scripts/cube.ts';
   </script>
 </Base>
